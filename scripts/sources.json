@@ -1,0 +1,116 @@
+{
+  "cdna1": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/instinct-mi100-cdna1-shader-instruction-set-architecture.pdf",
+    "date": "14-December-2020",
+    "pages": 283,
+    "bytes": 5035144,
+    "sha256": "88faff920858fd36f0d902aeca34a73215a078f5977080b67489e1284dd36ef4"
+  },
+  "cdna2": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/instinct-mi200-cdna2-instruction-set-architecture.pdf",
+    "date": "4-February-2022",
+    "pages": 275,
+    "bytes": 4724999,
+    "sha256": "6c8b6e86fddb489437765c1d4c290c223e7668576bbd2ea9c2ebb4d45e3e2212"
+  },
+  "cdna3": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-mi300-cdna3-instruction-set-architecture.pdf",
+    "date": "5-August-2025",
+    "pages": 561,
+    "bytes": 4440087,
+    "sha256": "0cec4237cd93ce7dd76ee8502771429eb2308ab47dfa389f5bcc34f5903a6e2a"
+  },
+  "cdna4": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna4-instruction-set-architecture.pdf",
+    "date": "5-August-2025",
+    "pages": 608,
+    "bytes": 4596505,
+    "sha256": "c459fb8db759006da52df57b5d7b913686ed7a68b52dc76e3f557f553a5d667f"
+  },
+  "cdna5": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/instruction-set-architectures/amd-instinct-cdna5-instruction-set-architecture.pdf",
+    "date": "27-July-2026",
+    "pages": 832,
+    "bytes": 3596954,
+    "sha256": "5fae9822405c04f3e380c38d55b27df5b19469b78d5dfdd87c319a712f0239a8"
+  },
+  "rdna1": {
+    "url": "https://docs.amd.com/api/khub/documents/mU0vhV4IgdmIWSgRqlt70g/content",
+    "date": "25-September-2020",
+    "pages": 297,
+    "bytes": 4247829,
+    "sha256": "8a4ed11ece8e74cc01ad05457dc687dbbdff75a44cf27c80ca73c3f98808d4f5"
+  },
+  "rdna2": {
+    "url": "https://docs.amd.com/api/khub/documents/Et~wpu9g~Ffl7d9q0QZ~Og/content",
+    "date": "30-November-2020",
+    "pages": 291,
+    "bytes": 4430368,
+    "sha256": "22aec03f2706dba2e148ffde1f3a25d5cdd42c71a96f95240aeb48d995d44795"
+  },
+  "rdna3": {
+    "url": "https://docs.amd.com/api/khub/documents/UkT_UPQL21KfKAMUBFnZTw/content",
+    "date": "15-August-2023",
+    "pages": 609,
+    "bytes": 3262339,
+    "sha256": "d87bdd09e85839e86c1374b5485f76c57cbb81a3bfbd4eb8a5ab197509151a72"
+  },
+  "rdna3.5": {
+    "url": "https://gpuopen.com/download/rdna35_instruction_set_architecture.pdf",
+    "date": "23-July-2024",
+    "pages": 653,
+    "bytes": 3387093,
+    "sha256": "bc42e0f4a1e183521bd419914a0f28d99cdb6363d8c0384e16bd3e44f48e50b8"
+  },
+  "rdna4": {
+    "url": "https://docs.amd.com/api/khub/documents/uQpkEvk3pv~kfAb2x~j4uw/content",
+    "date": "7-April-2025",
+    "pages": 707,
+    "bytes": 3821925,
+    "sha256": "96dc97df3468a4e63a13095e2540ba13aaa75cf4635a29516b59760695e25e0c"
+  },
+  "vega": {
+    "url": "https://docs.amd.com/api/khub/documents/7wRUzLpZ~JcaXrupC32ZVA/content",
+    "date": "27-January-2020",
+    "pages": 296,
+    "bytes": 4888685,
+    "sha256": "8d3eee735defd9264321fe4ad51137d9b0eb38db99502adfb8b783325ae5937c"
+  },
+  "vega7": {
+    "url": "https://docs.amd.com/api/khub/documents/QCer_iui4EP~tr~Xlf4VGA/content",
+    "date": "27-January-2020",
+    "pages": 298,
+    "bytes": 4372445,
+    "sha256": "5f42f9e68002d78bfdf5ddac84fa710670abceb1f47371b609438fd3cfd7c6a8"
+  },
+  "cdna1-whitepaper": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-business-docs/white-papers/amd-cdna-white-paper.pdf",
+    "pages": 11,
+    "bytes": 3379915,
+    "sha256": "d62f13d68fe57f6878d18ee896a18342d3343481f83372fce8f87fb3eb48e959"
+  },
+  "cdna2-whitepaper": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-business-docs/white-papers/amd-cdna2-white-paper.pdf",
+    "pages": 17,
+    "bytes": 1788074,
+    "sha256": "62125a4a3f00e653556ca98c178712496b241e5c3d8a4edadee7578944c2cc6d"
+  },
+  "cdna3-whitepaper": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf",
+    "pages": 28,
+    "bytes": 8096236,
+    "sha256": "a0811d04f101f9127bd183d6e228f462b6fd988b0e0e6d263a25e4bed712f593"
+  },
+  "cdna4-whitepaper": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf",
+    "pages": 21,
+    "bytes": 2703210,
+    "sha256": "7ebf89edb9b82198b9edea7bb37eb7fe7c998842257eb21ef7a459a87774a4b2"
+  },
+  "cdna5-whitepaper": {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf",
+    "pages": 24,
+    "bytes": 4152251,
+    "sha256": "2381d60185f79989d3d5e4260c86f72504fcab256b40bb85fe4a6dd782afb3ef"
+  }
+}

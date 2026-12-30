@@ -1,5 +1,89 @@
 # Converting AMD architecture publications to Markdown
 
+The 12 ISA manuals and five CDNA white papers are generated directly from
+the PDFs in [the source manifest](scripts/sources.json). It records the AMD
+URL, byte length, page count and SHA-256 of each edition. The title page date
+is also recorded for each ISA manual. See [the audit](AUDIT.md) for the
+source comparisons and known limitations.
+
+## Reproduce the files
+
+Run these commands from the root of a checkout. The scripts use Python 3.11
+or later. [uv](https://docs.astral.sh/uv/) installs the versions specified at
+the top of each script. No GPU, OCR service or layout model is required.
+
+```sh
+pdf_dir=../amd-isa-pdfs
+uv run scripts/regenerate.py "$pdf_dir" --download --check
+```
+
+The command downloads missing PDFs, verifies every input and compares the
+Markdown and PNG files byte for byte. A difference, missing file or unexpected
+asset makes the check fail. A PDF that fails verification is never saved.
+If an AMD URL changes or starts serving another edition, supply a local PDF
+with the expected hash. Cached inputs must be named after their manifest keys,
+such as `cdna5.pdf`, `rdna3.5.pdf` and `cdna5-whitepaper.pdf`.
+
+Omit `--check` to write the files. Supply one or more keys to limit the
+conversion. Use `--output` to preview changes outside the checkout.
+
+```sh
+uv run scripts/regenerate.py "$pdf_dir" cdna5 cdna5-whitepaper --output ../amd-isa-preview
+uv run scripts/regenerate.py "$pdf_dir"
+```
+
+The converter never removes unexpected files. Review any obsolete assets
+before removing them. A new PDF edition can change the page geometry, figure
+labels, cell spans or instruction layout. Review the PDF and the rendered
+differences before updating its manifest entry.
+
+## Check the rendering
+
+```sh
+uv run scripts/check_isa.py "$pdf_dir"
+uv run --no-project --with 'cmarkgfm==2025.10.22' --with 'lxml==6.2.1' \
+  python -m unittest discover -s tests -v
+```
+
+The first command compares visible character counts from a separate PDF text
+extraction with rendered GitHub Flavored Markdown. It also walks the manual
+in the converter's reading order and compares the text and spans at each
+table cell. It checks word boundaries within printed lines and allows
+reflow between lines. It excludes running matter, repeated table headers
+and bullet or numbering glyphs. It accounts for the added contents headers
+and alert markers. The check accepts family keys and `--output` just like
+the generator.
+
+The tests run without PDFs. They check navigation, image references,
+instruction entries, operators, table structure and selected critical
+fields. They also exercise the white papers and the nested tensor gather
+tables in CDNA 5.
+
+## How the conversion works
+
+- [ISA manuals](scripts/isa.py) use the embedded text, fonts, link annotations
+  and drawn cell boundaries. Adjacent table and code fragments are joined
+  across page breaks. Simple grids use Markdown. Merged cells and nested
+  grids use HTML. Instruction listings keep their printed line breaks and
+  indentation. The body goes in `<family>/README.md` with diagrams in
+  `assets/`. Identical diagrams within a manual share one PNG. Their
+  [descriptions](scripts/isa_figures.json) are keyed by pixel digest.
+- [White papers](scripts/whitepaper.py) combine embedded text with reviewed
+  table and illustration regions. The body goes in `<family>/whitepaper.md`
+  and the illustrated regions are rendered at 288 dpi in `whitepaper-assets/`.
+- Both workflows keep AMD's front matter and notices. Each file begins with
+  a separate repository notice linking to the source.
+
+## Historical Marker records
+
+The `*_meta.json` files, Marker patches and original cleanup scripts document
+the previous import. Their coordinates, counts and filenames refer to that
+import. They are preserved for comparison and are no longer used or updated.
+Running the old cleanup scripts on the regenerated files may damage them.
+
+<details>
+<summary>Original import instructions and conversion records through 4ca6ba42</summary>
+
 This repository stores each ISA manual as:
 
 - `<family>/README.md` for the rendered text;
@@ -492,3 +576,5 @@ the visual audit rather than an automatic Marker classification.
 - Excluded images: `_page_2_Picture_3.jpeg` (product render),
   `_page_4_Diagram_5.jpeg` (duplicate crop), and
   `_page_15_Diagram_5.jpeg` (full-rack product image)
+
+</details>
