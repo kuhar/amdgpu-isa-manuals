@@ -32,7 +32,7 @@ PAPERS = {
     "cdna1": (10, 9, 3, 25, 96, 9),
     "cdna2": (12, 9, 3, 47, 172, 16),
     "cdna3": (15, 12, 4, 76, 287, 8),
-    "cdna4": (10, 8, 2, 56, 191, 13),
+    "cdna4": (10, 8, 2, 56, 191, 12),
     "cdna5": (12, 12, 2, 40, 73, 5),
 }
 
@@ -153,7 +153,11 @@ class Publications(unittest.TestCase):
         self.assertEqual(len(resources.xpath(".//tr/td/a[@href]")), 8)
         body = render(ROOT / "cdna4" / "whitepaper.md")
         fields = {text(r[0]): [text(c) for c in r[1:]] for r in body.iter("tr")}
-        self.assertEqual(fields["THERMAL"], ["Passive/Liquid", "Passive/Liquid"])
+        self.assertIn("PID#2258402-D", text(body))
+        self.assertEqual(
+            fields["P2P RING PEAK AGGREGATE I/O BANDWIDTH"], ["1,008 GB/S (8 GPUs)"] * 2
+        )
+        self.assertEqual(fields["THERMAL"], ["Passive", "Liquid"])
         self.assertEqual(fields["MAX POWER"], ["1000W", "1400W"])
 
     def test_operators_in_instruction_tables(self):

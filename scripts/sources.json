@@ -104,8 +104,8 @@
   "cdna4-whitepaper": {
     "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf",
     "pages": 21,
-    "bytes": 2703210,
-    "sha256": "7ebf89edb9b82198b9edea7bb37eb7fe7c998842257eb21ef7a459a87774a4b2"
+    "bytes": 2561194,
+    "sha256": "613e3418d2d1aa0b9cda417fe1e6798f69d0da0f7c8614531b160b66cbb716ac"
   },
   "cdna5-whitepaper": {
     "url": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf",

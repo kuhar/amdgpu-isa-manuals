@@ -112,7 +112,7 @@ The AMD CDNA 4 architecture memory partitioning changes substantially compared t
 
 The AMD Instinct™ MI350 Series family of GPUs was designed to address two distinct sets of needs. For some customers, a drop-in compatible upgrade for the prior generation is ideal - offering fast deployment and preserving the existing infrastructure and ecosystem investments. But other customers are focused on pursuing the best performance and efficiency and are willing to adopt processors and systems with even greater power and cooling demands. To meet these twin demands, the AMD CDNA™ 4 architecture family maintains a similar communication and scaling approach as the prior generation to enable drop-in compatibility, while making incremental improvements to support the highest performance systems.
 
-The AMD CDNA 4 architecture comprises 8 AMD Infinity Fabric™ links that are 16-bits wide and fully bi-directional for inter-package communication within a single server node. In the prior generation, these were split across four IODs and operated at 32Gbps. The Infinity Fabric links in the AMD CDNA 4 architecture run up to 20% faster generationally at 38.4Gbps for a total link bandwidth of 76.8GB/s in each direction and each of the repartitioned IODs contains four links.<sup>MI350-007</sup> Each GPU offers >1TB/s of communication bandwidth within a node with one Infinity Fabric link configured for PCIe® Gen 5 to connect to I/O devices such as storage and networking.
+The AMD CDNA 4 architecture comprises 8 AMD Infinity Fabric™ links that are 16-bits wide and fully bi-directional for inter-package communication within a single server node. In the prior generation, these were split across four IODs and operated at 32Gbps. The Infinity Fabric links in the AMD CDNA 4 architecture run up to 36Gbps for a total link bandwidth of 72GB/s in each direction and each of the repartitioned IODs contains four links. Each GPU offers >1TB/s of communication bandwidth within a node with one Infinity Fabric link configured for PCIe® Gen 5 to connect to I/O devices such as storage and networking.
 
 ### AMD Instinct™ MI350 Series Platform: 8 OAM + AMD UBB Node Example
 
@@ -180,8 +180,8 @@ Below in Table 2, AMD Instinct MI350 Series GPU product specifications and featu
 | AMD INFINITY CACHE™ | 256 MB | 256MB |
 | **SCALE-UP &#124; SCALE-OUT** |  |  |
 | DEVICE I/O CONNECTIONS | 7x16 AMD Infinity Fabric™ Links 1x16 PCIe® Gen 5 to host CPU | 7 x16 AMD Infinity Fabric™ links 1x16 PCIe® Gen 5 to host CPU |
-| P2P RING PEAK AGGREGATE I/O BANDWIDTH | 1075.2 GB/S (8 GPUs) | 1075.2 GB/S (8 GPUs) |
-| TOTAL PEAK AGGREGATE I/O BANDWIDTH | 1,203.2 GB/s | 1,203.2 GB/s |
+| P2P RING PEAK AGGREGATE I/O BANDWIDTH | 1,008 GB/S (8 GPUs) | 1,008 GB/S (8 GPUs) |
+| TOTAL PEAK AGGREGATE I/O BANDWIDTH | 1,136 GB/s | 1,136 GB/s |
 | BUS INTERFACE | PCIe® Gen 5 Support | PCIe® Gen 5 Support |
 | **VIRTUALIZATION** |  |  |
 | SR-IOV SUPPORT | Yes | Yes |
@@ -193,7 +193,7 @@ Below in Table 2, AMD Instinct MI350 Series GPU product specifications and featu
 | PAGE AVOIDANCE | Yes | Yes |
 | **BOARD DESIGN &#124; PACKAGING** |  |  |
 | FORM FACTOR | OAM | OAM |
-| THERMAL | Passive/Liquid | Passive/Liquid |
+| THERMAL | Passive | Liquid |
 | MAX POWER | 1000W | 1400W |
 
 ## CONCLUSION
@@ -216,12 +216,10 @@ MI350-002: Calculations conducted by AMD Performance Labs as of September 26th, 
 
 MI350-005: Based on calculations by AMD Performance Labs in May 2025, for the AMD Instinct™ MI355X and MI350X GPUs to determine the peak theoretical precision performance when comparing FP16, FP8, FP6 and FP4 datatypes with Matrix vs. AMD Instinct MI325X, MI300X, MI250X and MI100 GPUs. Server manufacturers may vary configurations, yielding different results.
 
-MI350-007: Calculations as of June 10th, 2025. AMD Instinct™ MI350X / MI355X built on AMD CDNA™ 4 technology GPUs support AMD Infinity Fabric™ technology offering up to 153.6 GB/s peak total aggregate theoretical transport data GPU peer-to-peer (P2P) bandwidth per AMD Infinity Fabric link. AMD Instinct™ MI350X / MI355X AMD CDNA 4 technology-based GPUs include up to eight AMD Infinity Fabric links providing up to 1,075.2 GB/s peak aggregate peer-to-peer (P2P) and 1,203.2 total peak aggregate theoretical GPU transport rate bandwidth performance per GPU OAM module. AMD Instinct™ MI325X|MI300X built on AMD CDNA™ 3 technology GPUs support AMD Infinity Fabric™ technology and include up to eight AMD Infinity Fabric links providing up to 896 GB/s peak aggregate peer-to-peer (P2P) and 1,024 total peak aggregate theoretical GPU transport rate bandwidth performance per GPU OAM module.
-
 MI350-051: Based on measurements taken by AMD Performance Labs in June 2025, of the peak theoretical I/O dies bi-sectional connection bandwidth performance of the AMD Instinct™ MI355X GPU powered by AMD CDNA™ 4 architecture compared to previous Gen AMD Instinct™ MI300X GPU powered by AMD CDNA™ 3 architecture. Results may vary based on the use of the latest drivers and optimizations, configurations, datatype, and workloads.
 
 MI350-052: Based on measurements taken by AMD Performance Labs in June 2025, of peak computational throughput, memory capacity, and peak theoretical memory bandwidth performance for the most efficient partitioning and NUMA mode partitions of the AMD Instinct™ MI355X GPU 288 GB HBM3E (DPX+NPS2) powered by AMD CDNA™ 4 architecture on FP4 Matrix data type compared to previous Gen AMD Instinct™ MI325X 256 GB HBM3E (QPX+NPS4) GPU powered by AMD CDNA™ 3 architecture on FP8 Matrix data type in virtualized environment. Results may vary based on the use of the latest drivers and optimizations, configurations, datatype, and workloads.
 
 MI350-053: Based on calculations by AMD Performance Labs in June 2025, for the 128 GPU AMD Instinct™ MI355X Rack to determine the peak theoretical precision performance when comparing FP8 Matrix datatype with sparsity, as applicable compared to 64 GPU AMD Instinct™ MI350X Rack. Server manufacturers may vary configurations, yielding different results. Results may vary based on the use of the latest drivers and optimizations.
 
-©2025 Advanced Micro Devices, Inc. All rights reserved. AMD, the AMD Arrow logo, AMD CDNA, AMD Instinct, Infinity Cache, Infinity Fabric, ROCm, and combinations thereof are trademarks of Advanced Micro Devices, Inc. PCIe is a registered trademark of PCI-SIG Corporation. Other product names used herein are for identification purposes only and may be trademarks of their respective owners. PID#2258402-C (10/1/2025)
+©2026 Advanced Micro Devices, Inc. All rights reserved. AMD, the AMD Arrow logo, AMD CDNA, AMD Instinct, Infinity Cache, Infinity Fabric, ROCm, and combinations thereof are trademarks of Advanced Micro Devices, Inc. PCIe is a registered trademark of PCI-SIG Corporation. Other product names used herein are for identification purposes only and may be trademarks of their respective owners. PID#2258402-D (9/28/2026)

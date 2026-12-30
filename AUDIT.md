@@ -118,9 +118,25 @@ by position. These repairs include the following.
 - [CDNA 4](cdna4/whitepaper.md) restores three diagrams and keeps the cooling and power values in separate rows.
 - [CDNA 5](cdna5/whitepaper.md) restores the data formats, rack wiring, product illustration and trademark glyphs.
 
-The [archived CDNA 4 revision C](https://web.archive.org/web/20260711070555/https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf)
-matches the original import's SHA-256. The conversion audit uses that
-edition so changes to AMD's specifications can be reviewed separately.
+### CDNA 4 edition change
+
+The [archived revision C](https://web.archive.org/web/20260711070555/https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf)
+matches the original import's SHA-256. Its
+[regenerated Markdown](https://github.com/kuhar/amdgpu-isa-manuals/blob/e39020c92a3109af05e2b76074e1375da49c759f/cdna4/whitepaper.md)
+is the basis for the conversion audit. The subsequent update to
+[AMD's revision D](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf#page=19)
+uses the same converter. All eight PNGs are byte-identical across editions.
+
+On pages 13, 19 and 21, revision D changes the Infinity Fabric rate from
+38.4 to 36 Gbps and the bandwidth per link in each direction from 76.8
+to 72 GB/s. Aggregate P2P bandwidth changes from 1,075.2 to 1,008 GB/s
+and total I/O bandwidth from 1,203.2 to 1,136 GB/s. It specifies passive
+cooling for MI350X and liquid cooling for MI355X, removes endnote
+`MI350-007` and updates the publication identifier to `2258402-D`
+(September 28, 2026).
+
+**Figure 5 still prints 1075 GB/s. Table 2 prints 1,008 GB/s.** Both are
+preserved as printed in revision D.
 
 ## Limits
 
